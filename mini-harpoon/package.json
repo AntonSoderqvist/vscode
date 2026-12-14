@@ -1,0 +1,29 @@
+{
+	"name": "mini-harpoon",
+	"displayName": "Mini Harpoon",
+	"description": "Per-project list of marked files in a centered, vim-navigable picker.",
+	"version": "0.0.6",
+	"publisher": "anton",
+	"license": "Apache-2.0",
+	"engines": { "vscode": "^1.80.0" },
+	"main": "./extension.js",
+	"activationEvents": ["onStartupFinished"],
+	"contributes": {
+		"commands": [
+			{ "command": "miniHarpoon.add", "title": "Mini Harpoon: Add File" },
+			{ "command": "miniHarpoon.remove", "title": "Mini Harpoon: Remove File" },
+			{ "command": "miniHarpoon.addFromExplorer", "title": "Mini Harpoon: Add Explorer Selection" },
+			{ "command": "miniHarpoon.removeFromExplorer", "title": "Mini Harpoon: Remove Explorer Selection" },
+			{ "command": "miniHarpoon.list", "title": "Mini Harpoon: List Files" },
+			{ "command": "miniHarpoon.removeActive", "title": "Mini Harpoon: Remove Selected File" },
+			{ "command": "miniHarpoon.goto", "title": "Mini Harpoon: Go To File N" }
+		],
+		"keybindings": [
+			{ "key": "j", "command": "quickInput.next", "when": "inQuickInput && miniHarpoon.pickerVisible" },
+			{ "key": "k", "command": "quickInput.previous", "when": "inQuickInput && miniHarpoon.pickerVisible" },
+			{ "key": "l", "command": "quickInput.accept", "when": "inQuickInput && miniHarpoon.pickerVisible" },
+			{ "key": "h", "command": "quickInput.hide", "when": "inQuickInput && miniHarpoon.pickerVisible" },
+			{ "key": "d d", "command": "miniHarpoon.removeActive", "when": "inQuickInput && miniHarpoon.pickerVisible" }
+		]
+	}
+}

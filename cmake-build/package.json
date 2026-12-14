@@ -1,0 +1,90 @@
+{
+	"name": "cmake-build",
+	"displayName": "CMake Build",
+	"description": "Centered picker of CMake build configurations (presets, build dirs) in the current project; builds the chosen one.",
+	"version": "0.0.1",
+	"publisher": "anton",
+	"license": "Apache-2.0",
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"main": "./extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "cmakeBuild.pick",
+				"title": "CMake Build: Pick Configuration and Build"
+			},
+			{
+				"command": "cmakeBuild.buildLast",
+				"title": "CMake Build: Build Last Configuration"
+			},
+			{
+				"command": "cmakeBuild.navigate",
+				"title": "CMake Build: Navigate Mode"
+			},
+			{
+				"command": "cmakeBuild.search",
+				"title": "CMake Build: Search Mode"
+			},
+			{
+				"command": "cmakeBuild.cancel",
+				"title": "CMake Build: Cancel Step"
+			}
+		],
+		"keybindings": [
+			{
+				"key": "escape",
+				"command": "cmakeBuild.navigate",
+				"when": "inQuickInput && cmakeBuild.visible && !cmakeBuild.navigating && !cmakeBuild.inStep"
+			},
+			{
+				"key": "escape",
+				"command": "cmakeBuild.cancel",
+				"when": "inQuickInput && cmakeBuild.inStep"
+			},
+			{
+				"key": "j",
+				"command": "quickInput.next",
+				"when": "inQuickInput && cmakeBuild.navigating"
+			},
+			{
+				"key": "k",
+				"command": "quickInput.previous",
+				"when": "inQuickInput && cmakeBuild.navigating"
+			},
+			{
+				"key": "l",
+				"command": "quickInput.accept",
+				"when": "inQuickInput && cmakeBuild.navigating"
+			},
+			{
+				"key": "i",
+				"command": "cmakeBuild.search",
+				"when": "inQuickInput && cmakeBuild.navigating && !cmakeBuild.inStep"
+			},
+			{
+				"key": "/",
+				"command": "cmakeBuild.search",
+				"when": "inQuickInput && cmakeBuild.navigating && !cmakeBuild.inStep"
+			}
+		],
+		"taskDefinitions": [
+			{
+				"type": "cmake-build",
+				"required": [
+					"task"
+				],
+				"properties": {
+					"task": {
+						"type": "string",
+						"description": "What the task does, e.g. build debug"
+					}
+				}
+			}
+		]
+	}
+}

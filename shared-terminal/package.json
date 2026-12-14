@@ -1,0 +1,23 @@
+{
+	"name": "shared-terminal",
+	"displayName": "Shared Terminal",
+	"description": "VS Code terminal panel toggled maximized (full) or at normal height (half).",
+	"version": "0.0.2",
+	"publisher": "anton",
+	"license": "Apache-2.0",
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"main": "./extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "sharedTerminal.toggle",
+				"title": "Shared Terminal: Toggle (args: \"panel\" | \"full\" | \"half\")"
+			}
+		]
+	}
+}

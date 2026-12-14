@@ -1,0 +1,98 @@
+{
+	"name": "task-manager",
+	"displayName": "Task Manager",
+	"description": "Centered process list: type to search, Esc to navigate with j/k, dd to kill.",
+	"version": "0.0.5",
+	"publisher": "anton",
+	"license": "Apache-2.0",
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"main": "./extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "taskManager.show",
+				"title": "Task Manager: Show Processes"
+			},
+			{
+				"command": "taskManager.navigate",
+				"title": "Task Manager: Navigate Mode"
+			},
+			{
+				"command": "taskManager.search",
+				"title": "Task Manager: Search Mode"
+			},
+			{
+				"command": "taskManager.kill",
+				"title": "Task Manager: Kill Selected Process"
+			},
+			{
+				"command": "taskManager.refresh",
+				"title": "Task Manager: Refresh"
+			},
+			{
+				"command": "taskManager.cancelKill",
+				"title": "Task Manager: Cancel Kill"
+			},
+			{
+				"command": "taskManager.attach",
+				"title": "Task Manager: Attach Debugger to Process"
+			},
+			{
+				"command": "taskManager.pickProcess",
+				"title": "Task Manager: Pick Process (returns pid)"
+			}
+		],
+		"keybindings": [
+			{
+				"key": "escape",
+				"command": "taskManager.navigate",
+				"when": "inQuickInput && taskManager.visible && !taskManager.navigating && !taskManager.confirming"
+			},
+			{
+				"key": "escape",
+				"command": "taskManager.cancelKill",
+				"when": "inQuickInput && taskManager.confirming"
+			},
+			{
+				"key": "j",
+				"command": "quickInput.next",
+				"when": "inQuickInput && taskManager.navigating"
+			},
+			{
+				"key": "k",
+				"command": "quickInput.previous",
+				"when": "inQuickInput && taskManager.navigating"
+			},
+			{
+				"key": "d d",
+				"command": "taskManager.kill",
+				"when": "inQuickInput && taskManager.navigating && !taskManager.attaching"
+			},
+			{
+				"key": "r",
+				"command": "taskManager.refresh",
+				"when": "inQuickInput && taskManager.navigating"
+			},
+			{
+				"key": "i",
+				"command": "taskManager.search",
+				"when": "inQuickInput && taskManager.navigating"
+			},
+			{
+				"key": "/",
+				"command": "taskManager.search",
+				"when": "inQuickInput && taskManager.navigating"
+			},
+			{
+				"key": "l",
+				"command": "quickInput.accept",
+				"when": "inQuickInput && taskManager.navigating && taskManager.attaching"
+			}
+		]
+	}
+}

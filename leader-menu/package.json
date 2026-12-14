@@ -1,0 +1,44 @@
+{
+	"name": "leader-menu",
+	"displayName": "Leader Menu",
+	"description": "Space leader menu: one key per step through nested bindings, filtered by where it was opened.",
+	"version": "0.0.1",
+	"publisher": "anton",
+	"license": "Apache-2.0",
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"main": "./extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "leaderMenu.show",
+				"title": "Leader Menu: Show (args: context name, e.g. \"explorer\")"
+			},
+			{
+				"command": "leaderMenu.back",
+				"title": "Leader Menu: Back One Level"
+			}
+		],
+		"configuration": {
+			"title": "Leader Menu",
+			"properties": {
+				"leaderMenu.bindings": {
+					"type": "array",
+					"default": [],
+					"description": "Menu items: { key, name, type: \"command\" | \"commands\" | \"bindings\", command, commands, args, bindings, in }. \"in\" lists the contexts the item appears in (default: all)."
+				}
+			}
+		},
+		"keybindings": [
+			{
+				"key": "backspace",
+				"command": "leaderMenu.back",
+				"when": "inQuickInput && leaderMenu.visible"
+			}
+		]
+	}
+}

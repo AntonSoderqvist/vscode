@@ -1,0 +1,37 @@
+# Ignore everything VS Code keeps here (caches, history, state)...
+*
+# ...except the config worth tracking
+!.gitignore
+!settings.json
+!keybindings.json
+!extensions.txt
+!snippets/
+!snippets/**
+!mini-harpoon/
+!mini-harpoon/**
+mini-harpoon/*.vsix
+!build-extension.sh
+!goto-picker/
+!goto-picker/**
+goto-picker/*.vsix
+!task-manager/
+!task-manager/**
+task-manager/*.vsix
+!folder-picker/
+!folder-picker/**
+folder-picker/*.vsix
+!shared-terminal/
+!shared-terminal/**
+shared-terminal/*.vsix
+!debug-configs/
+!debug-configs/**
+debug-configs/*.vsix
+!cmake-build/
+!cmake-build/**
+cmake-build/*.vsix
+!leader-menu/
+!leader-menu/**
+leader-menu/*.vsix
+!LICENSE.md
+!EXTENSIONS.md
+!README.md

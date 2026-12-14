@@ -1,0 +1,34 @@
+{
+	"name": "debug-configs",
+	"displayName": "Debug Configs",
+	"description": "Centered list of launch.json configurations: run, add from templates, edit, delete.",
+	"version": "0.0.1",
+	"publisher": "anton",
+	"license": "Apache-2.0",
+	"engines": { "vscode": "^1.80.0" },
+	"main": "./extension.js",
+	"activationEvents": ["onStartupFinished"],
+	"contributes": {
+		"commands": [
+			{ "command": "debugConfigs.show", "title": "Debug Configs: Show" },
+			{ "command": "debugConfigs.navigate", "title": "Debug Configs: Navigate Mode" },
+			{ "command": "debugConfigs.search", "title": "Debug Configs: Search Mode" },
+			{ "command": "debugConfigs.add", "title": "Debug Configs: Add Configuration" },
+			{ "command": "debugConfigs.edit", "title": "Debug Configs: Edit Configuration" },
+			{ "command": "debugConfigs.delete", "title": "Debug Configs: Delete Configuration" },
+			{ "command": "debugConfigs.cancel", "title": "Debug Configs: Cancel Step" }
+		],
+		"keybindings": [
+			{ "key": "escape", "command": "debugConfigs.navigate", "when": "inQuickInput && debugConfigs.visible && !debugConfigs.navigating && !debugConfigs.inStep" },
+			{ "key": "escape", "command": "debugConfigs.cancel", "when": "inQuickInput && debugConfigs.inStep" },
+			{ "key": "j", "command": "quickInput.next", "when": "inQuickInput && debugConfigs.navigating" },
+			{ "key": "k", "command": "quickInput.previous", "when": "inQuickInput && debugConfigs.navigating" },
+			{ "key": "l", "command": "quickInput.accept", "when": "inQuickInput && debugConfigs.navigating" },
+			{ "key": "a", "command": "debugConfigs.add", "when": "inQuickInput && debugConfigs.navigating && !debugConfigs.inStep" },
+			{ "key": "e", "command": "debugConfigs.edit", "when": "inQuickInput && debugConfigs.navigating && !debugConfigs.inStep" },
+			{ "key": "d d", "command": "debugConfigs.delete", "when": "inQuickInput && debugConfigs.navigating && !debugConfigs.inStep" },
+			{ "key": "i", "command": "debugConfigs.search", "when": "inQuickInput && debugConfigs.navigating && !debugConfigs.inStep" },
+			{ "key": "/", "command": "debugConfigs.search", "when": "inQuickInput && debugConfigs.navigating && !debugConfigs.inStep" }
+		]
+	}
+}

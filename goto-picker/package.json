@@ -1,0 +1,26 @@
+{
+	"name": "goto-picker",
+	"displayName": "Go-to Picker",
+	"description": "Go to definition/references etc.: jump if there is one result, centered picker if there are several.",
+	"version": "0.0.3",
+	"publisher": "anton",
+	"license": "Apache-2.0",
+	"engines": { "vscode": "^1.80.0" },
+	"main": "./extension.js",
+	"activationEvents": ["onStartupFinished"],
+	"contributes": {
+		"commands": [
+			{ "command": "gotoPicker.definition", "title": "Go-to Picker: Definition" },
+			{ "command": "gotoPicker.declaration", "title": "Go-to Picker: Declaration" },
+			{ "command": "gotoPicker.typeDefinition", "title": "Go-to Picker: Type Definition" },
+			{ "command": "gotoPicker.implementation", "title": "Go-to Picker: Implementation" },
+			{ "command": "gotoPicker.references", "title": "Go-to Picker: References" }
+		],
+		"keybindings": [
+			{ "key": "j", "command": "quickInput.next", "when": "inQuickInput && gotoPicker.visible" },
+			{ "key": "k", "command": "quickInput.previous", "when": "inQuickInput && gotoPicker.visible" },
+			{ "key": "l", "command": "quickInput.accept", "when": "inQuickInput && gotoPicker.visible" },
+			{ "key": "h", "command": "quickInput.hide", "when": "inQuickInput && gotoPicker.visible" }
+		]
+	}
+}

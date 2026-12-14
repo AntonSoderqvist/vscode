@@ -1,0 +1,107 @@
+{
+	"name": "folder-picker",
+	"displayName": "Folder Picker",
+	"description": "Centered folder browser: type to search, Esc to navigate with j/k/h/l, o to open.",
+	"version": "0.0.5",
+	"publisher": "anton",
+	"license": "Apache-2.0",
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"main": "./extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "folderPicker.open",
+				"title": "Folder Picker: Open Folder"
+			},
+			{
+				"command": "folderPicker.openNewWindow",
+				"title": "Folder Picker: Open Folder in New Window"
+			},
+			{
+				"command": "folderPicker.navigate",
+				"title": "Folder Picker: Navigate Mode"
+			},
+			{
+				"command": "folderPicker.search",
+				"title": "Folder Picker: Search Mode"
+			},
+			{
+				"command": "folderPicker.enter",
+				"title": "Folder Picker: Enter Folder"
+			},
+			{
+				"command": "folderPicker.up",
+				"title": "Folder Picker: Parent Folder"
+			},
+			{
+				"command": "folderPicker.openHere",
+				"title": "Folder Picker: Open Current Folder"
+			},
+			{
+				"command": "folderPicker.newFolder",
+				"title": "Folder Picker: New Folder"
+			},
+			{
+				"command": "folderPicker.cancelNewFolder",
+				"title": "Folder Picker: Cancel New Folder"
+			}
+		],
+		"keybindings": [
+			{
+				"key": "escape",
+				"command": "folderPicker.navigate",
+				"when": "inQuickInput && folderPicker.visible && !folderPicker.navigating && !folderPicker.creating"
+			},
+			{
+				"key": "escape",
+				"command": "folderPicker.cancelNewFolder",
+				"when": "inQuickInput && folderPicker.creating"
+			},
+			{
+				"key": "j",
+				"command": "quickInput.next",
+				"when": "inQuickInput && folderPicker.navigating"
+			},
+			{
+				"key": "k",
+				"command": "quickInput.previous",
+				"when": "inQuickInput && folderPicker.navigating"
+			},
+			{
+				"key": "l",
+				"command": "folderPicker.enter",
+				"when": "inQuickInput && folderPicker.navigating"
+			},
+			{
+				"key": "h",
+				"command": "folderPicker.up",
+				"when": "inQuickInput && folderPicker.navigating"
+			},
+			{
+				"key": "o",
+				"command": "folderPicker.openHere",
+				"when": "inQuickInput && folderPicker.navigating"
+			},
+			{
+				"key": "i",
+				"command": "folderPicker.search",
+				"when": "inQuickInput && folderPicker.navigating"
+			},
+			{
+				"key": "/",
+				"command": "folderPicker.search",
+				"when": "inQuickInput && folderPicker.navigating"
+			},
+			{
+				"key": "d",
+				"command": "folderPicker.newFolder",
+				"when": "inQuickInput && folderPicker.navigating"
+			}
+		]
+	}
+}

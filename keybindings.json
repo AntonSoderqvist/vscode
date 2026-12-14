@@ -1,0 +1,158 @@
+[
+	{
+		"key": "space",
+		"command": "leaderMenu.show",
+		"when": "vim.mode == 'Normal' && !inQuickOpen && editorFocus"
+	},
+	{
+		"key": "space",
+		"command": "leaderMenu.show",
+		"when": "activeEditorGroupEmpty && !inputFocus && !sideBarFocus && !panelFocus && !inQuickInput"
+	},
+	{
+		"key": "space",
+		"command": "leaderMenu.show",
+		"args": "explorer",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+	{
+		"key": "space",
+		"command": "leaderMenu.show",
+		"args": "scm",
+		"when": "sideBarFocus && activeViewlet == 'workbench.view.scm' && !inputFocus"
+	},
+	{
+		"key": "ctrl+e",
+		"command": "workbench.action.focusActiveEditorGroup",
+		"when": "explorerViewletFocus && explorerViewletFocus"
+	},
+	{
+		"key": "ctrl+t",
+		"command": "sharedTerminal.toggle",
+		"when": "!inQuickInput",
+		"args": "panel"
+	},
+	{
+		"key": "ctrl+L",
+		"command": "editor.action.inlineSuggest.acceptNextLine",
+		"when": "inlineSuggestionVisible"
+	},
+	{
+		"key": "ctrl+l",
+		"command": "editor.action.inlineSuggest.acceptNextWord",
+		"when": "inlineSuggestionVisible"
+	},
+	{
+		"key": "ctrl+enter",
+		"command": "editor.action.inlineSuggest.trigger",
+		"when": "inlineSuggestionVisible"
+	},
+	{
+		"key": "f",
+		"command": "explorer.newFile",
+		"when": "explorerViewletVisible && filesExplorerFocus && !inputFocus"
+	},
+	{
+		"key": "d",
+		"command": "explorer.newFolder",
+		"when": "explorerViewletVisible && filesExplorerFocus && !inputFocus"
+	},
+	{
+		"key": "r",
+		"command": "renameFile",
+		"when": "explorerViewletVisible && filesExplorerFocus && !inputFocus"
+	},
+	{
+		"key": "ctrl+w",
+		"command": "workbench.action.closeActiveEditor",
+		"when": "editorTextFocus"
+	},
+	{
+		"key": "ctrl+shift+w",
+		"command": "workbench.action.closeEditorsInGroup",
+		"when": "editorTextFocus"
+	},
+	{
+		"key": "ctrl+n",
+		"command": "workbench.action.terminal.new",
+		"when": "terminalFocus"
+	},
+	{
+		"key": "ctrl+p",
+		"command": "markdown.showPreviewToSide",
+		"when": "editorTextFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+	},
+	{
+		"key": "ctrl+p",
+		"command": "workbench.action.closeActiveEditor",
+		"when": "activeWebviewPanelId == 'markdown.preview'"
+	},
+	{
+		"key": "ctrl+shift+v",
+		"command": "-markdown.showPreview",
+		"when": "!notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+	},
+	{
+		"key": "ctrl+shift+c",
+		"command": "-workbench.action.terminal.openNativeConsole",
+		"when": "!terminalFocus"
+	},
+	{
+		"key": "ctrl+h",
+		"command": "workbench.action.navigateLeft",
+		"when": "!inQuickInput && (terminalFocus || (editorTextFocus && vim.mode != 'Insert') || !inputFocus) && !inlineSuggestionVisible"
+	},
+	{
+		"key": "ctrl+j",
+		"command": "workbench.action.navigateDown",
+		"when": "!inQuickInput && (terminalFocus || (editorTextFocus && vim.mode != 'Insert') || !inputFocus) && !inlineSuggestionVisible"
+	},
+	{
+		"key": "ctrl+k",
+		"command": "workbench.action.navigateUp",
+		"when": "!inQuickInput && (terminalFocus || (editorTextFocus && vim.mode != 'Insert') || !inputFocus) && !inlineSuggestionVisible"
+	},
+	{
+		"key": "ctrl+l",
+		"command": "workbench.action.navigateRight",
+		"when": "!inQuickInput && (terminalFocus || (editorTextFocus && vim.mode != 'Insert') || !inputFocus) && !inlineSuggestionVisible"
+	},
+	{
+		"key": "ctrl+shift+o",
+		"command": "folderPicker.open"
+	},
+	{
+		"key": "ctrl+shift+n",
+		"command": "folderPicker.openNewWindow"
+	},
+	{
+		"key": "alt+j",
+		"command": "workbench.action.terminal.focusNext",
+		"when": "terminalFocus"
+	},
+	{
+		"key": "alt+k",
+		"command": "workbench.action.terminal.focusPrevious",
+		"when": "terminalFocus"
+	},
+	{
+		"key": "n",
+		"command": "workbench.action.debug.stepOver",
+		"when": "debugState == 'stopped' && editorTextFocus && vim.mode == 'Normal'"
+	},
+	{
+		"key": "c",
+		"command": "workbench.action.debug.continue",
+		"when": "debugState == 'stopped' && editorTextFocus && vim.mode == 'Normal'"
+	},
+	{
+		"key": "i",
+		"command": "workbench.action.debug.stepInto",
+		"when": "debugState == 'stopped' && editorTextFocus && vim.mode == 'Normal'"
+	},
+	{
+		"key": "b",
+		"command": "workbench.action.debug.stepOut",
+		"when": "debugState == 'stopped' && editorTextFocus && vim.mode == 'Normal'"
+	}
+]

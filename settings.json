@@ -1,0 +1,263 @@
+{
+    "telemetry.feedback.enabled": false,
+    "window.newWindowProfile": "Default",
+    "C_Cpp.default.compilerPath": "/usr/bin/g++-13",
+    "vim.leader": " ",
+    "vim.normalModeKeyBindings": [],
+    "vim.visualModeKeyBindings": [
+        {
+            "before": [
+                "<Tab>"
+            ],
+            "after": [
+                ">"
+            ]
+        }
+    ],
+    "vim.insertModeKeyBindings": [
+        {
+            "before": [
+                "j",
+                "j"
+            ],
+            "after": [
+                "<Esc>"
+            ]
+        }
+    ],
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true,
+    "editor.formatOnType": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+    },
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "workbench.colorTheme": "Everforest Pro Dark",
+    "svelte.enable-ts-plugin": true,
+    "files.associations": {
+        "*.prompt": "*.txt"
+    },
+    "github.copilot.enable": {
+        "*": false,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false
+    },
+    "chat.viewSessions.orientation": "stacked",
+    "git.enableSmartCommit": true,
+    // --- Minimal, nvim-like UI ---
+    "workbench.activityBar.location": "hidden",
+    "workbench.sideBar.location": "left",
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "workbench.layoutControl.enabled": false,
+    "workbench.editor.showTabs": "none",
+    "workbench.startupEditor": "none",
+    "workbench.tips.enabled": false,
+    "workbench.editor.empty.hint": "hidden",
+    "window.commandCenter": false,
+    "window.menuBarVisibility": "toggle",
+    "chat.commandCenter.enabled": false,
+    "breadcrumbs.enabled": false,
+    "editor.minimap.enabled": false,
+    "git.showCommitInput": false,
+    "scm.showActionButton": false,
+    // --- Options matching ~/.nvim/lua/config/options.lua ---
+    "editor.lineNumbers": "on",
+    "editor.cursorSurroundingLines": 6,
+    "vim.useSystemClipboard": true,
+    "vim.ignorecase": true,
+    "vim.smartcase": true,
+    "search.smartCase": true,
+    // 4-space indent everywhere, including languages VS Code gives their own defaults
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "[yaml]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    },
+    "[go]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    },
+    // Let Ctrl+h/j/k/l move between windows from inside the terminal too
+    "terminal.integrated.commandsToSkipShell": [
+        "workbench.action.navigateLeft",
+        "workbench.action.navigateRight",
+        "workbench.action.navigateUp",
+        "workbench.action.navigateDown",
+        "folderPicker.open",
+        "folderPicker.openNewWindow",
+        "sharedTerminal.toggle",
+        "workbench.action.terminal.focusNext",
+        "workbench.action.terminal.focusPrevious"
+    ],
+    // Panel reopens at normal height; Space t t maximizes it (see shared-terminal)
+    "workbench.panel.opensMaximized": "never",
+    // Go-to commands jump straight to the file instead of the inline peek view
+    "editor.gotoLocation.multipleDefinitions": "goto",
+    "editor.gotoLocation.multipleDeclarations": "goto",
+    "editor.gotoLocation.multipleTypeDefinitions": "goto",
+    "editor.gotoLocation.multipleImplementations": "goto",
+    "editor.gotoLocation.multipleReferences": "goto",
+    // --- gitsigns / LSP keys (nvim: gitsigns.lua, lsp.lua) ---
+    "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "]",
+                "h"
+            ],
+            "commands": [
+                "workbench.action.editor.nextChange"
+            ]
+        },
+        {
+            "before": [
+                "[",
+                "h"
+            ],
+            "commands": [
+                "workbench.action.editor.previousChange"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "d"
+            ],
+            "commands": [
+                "gotoPicker.definition"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "D"
+            ],
+            "commands": [
+                "gotoPicker.declaration"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "r",
+                "n"
+            ],
+            "commands": [
+                "editor.action.rename"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "r",
+                "r"
+            ],
+            "commands": [
+                "gotoPicker.references"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "r",
+                "i"
+            ],
+            "commands": [
+                "gotoPicker.implementation"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "r",
+                "a"
+            ],
+            "commands": [
+                "editor.action.quickFix"
+            ]
+        },
+        {
+            "before": [
+                "K"
+            ],
+            "commands": [
+                "editor.action.showHover"
+            ]
+        }
+    ],
+    // --- Leader menu (leader-menu extension), opened with Space ---
+    // "in" limits an item to the contexts it shows in: "editor" (default, also the
+    // empty editor area), "explorer", "scm" (see the Space bindings in keybindings.json).
+    "leaderMenu.bindings": [
+        { "key": "e", "name": "Explorer", "type": "command", "command": "workbench.view.explorer", "in": ["editor", "scm"] },
+        { "key": "e", "name": "Close explorer", "type": "command", "command": "workbench.action.closeSidebar", "in": ["explorer"] },
+        { "key": "s", "name": "Save", "type": "command", "command": "workbench.action.files.save", "in": ["editor"] },
+        {
+            "key": "t", "name": "+Terminal", "type": "bindings", "bindings": [
+                { "key": "t", "name": "Full screen", "type": "command", "command": "sharedTerminal.toggle", "args": "full" },
+                { "key": "j", "name": "Bottom half", "type": "command", "command": "sharedTerminal.toggle", "args": "half" }
+            ]
+        },
+        { "key": "m", "name": "Task manager", "type": "command", "command": "taskManager.show" },
+        {
+            "key": "b", "name": "+Debug", "type": "bindings", "bindings": [
+                { "key": "l", "name": "Debug configurations", "type": "command", "command": "debugConfigs.show" },
+                { "key": "b", "name": "Toggle breakpoint", "type": "command", "command": "editor.debug.action.toggleBreakpoint", "in": ["editor"] },
+                { "key": "a", "name": "Attach to process", "type": "command", "command": "taskManager.attach" },
+                { "key": "s", "name": "Stop debugging", "type": "command", "command": "workbench.action.debug.stop" }
+            ]
+        },
+        {
+            "key": "c", "name": "+CMake", "type": "bindings", "bindings": [
+                { "key": "b", "name": "Build (pick configuration)", "type": "command", "command": "cmakeBuild.pick" },
+                { "key": "l", "name": "Build last configuration", "type": "command", "command": "cmakeBuild.buildLast" }
+            ]
+        },
+        {
+            "key": "d", "name": "+Go to", "type": "bindings", "in": ["editor"], "bindings": [
+                { "key": "d", "name": "Definition", "type": "command", "command": "gotoPicker.definition" },
+                { "key": "D", "name": "Declaration", "type": "command", "command": "gotoPicker.declaration" },
+                { "key": "t", "name": "Type definition", "type": "command", "command": "gotoPicker.typeDefinition" },
+                { "key": "i", "name": "Implementation", "type": "command", "command": "gotoPicker.implementation" },
+                { "key": "r", "name": "References", "type": "command", "command": "gotoPicker.references" }
+            ]
+        },
+        {
+            "key": "f", "name": "+Find", "type": "bindings", "bindings": [
+                { "key": "f", "name": "Files", "type": "commands", "commands": ["workbench.action.alignQuickInputCenter", "workbench.action.quickOpen"] },
+                { "key": "u", "name": "Search in files", "type": "commands", "commands": ["workbench.action.alignQuickInputCenter", "workbench.action.quickTextSearch"] },
+                { "key": "r", "name": "Regex search in files", "type": "command", "command": "workbench.action.findInFiles", "args": { "isRegex": true } }
+            ]
+        },
+        {
+            "key": "g", "name": "+Git", "type": "bindings", "bindings": [
+                { "key": "e", "name": "Changes", "type": "commands", "commands": ["workbench.view.scm", "workbench.scm.action.focusNextResourceGroup"], "in": ["editor", "explorer"] },
+                { "key": "e", "name": "Close changes", "type": "command", "command": "workbench.action.closeSidebar", "in": ["scm"] },
+                { "key": "h", "name": "History graph", "type": "command", "command": "workbench.scm.history.focus" },
+                { "key": "p", "name": "Preview change", "type": "command", "command": "editor.action.dirtydiff.next", "in": ["editor"] },
+                { "key": "s", "name": "Stage change", "type": "command", "command": "git.stageSelectedRanges", "in": ["editor"] },
+                { "key": "r", "name": "Revert change", "type": "command", "command": "git.revertSelectedRanges", "in": ["editor"] },
+                { "key": "b", "name": "Blame (toggle)", "type": "command", "command": "git.blame.toggleEditorDecoration", "in": ["editor"] }
+            ]
+        },
+        {
+            "key": "h", "name": "+Harpoon", "type": "bindings", "bindings": [
+                { "key": "a", "name": "Add file", "type": "command", "command": "miniHarpoon.add", "in": ["editor"] },
+                { "key": "d", "name": "Remove file", "type": "command", "command": "miniHarpoon.remove", "in": ["editor"] },
+                { "key": "a", "name": "Add file under cursor", "type": "command", "command": "miniHarpoon.addFromExplorer", "in": ["explorer"] },
+                { "key": "d", "name": "Remove file under cursor", "type": "command", "command": "miniHarpoon.removeFromExplorer", "in": ["explorer"] },
+                { "key": "l", "name": "List files", "type": "command", "command": "miniHarpoon.list" }
+            ]
+        }
+    ],
+    "[cpp]": {
+        "editor.wordBasedSuggestions": "off",
+        "editor.semanticHighlighting.enabled": true,
+        "editor.stickyScroll.defaultModel": "foldingProviderModel",
+        "editor.suggest.insertMode": "replace"
+    },
+    "git.blame.editorDecoration.enabled": true,
+}
